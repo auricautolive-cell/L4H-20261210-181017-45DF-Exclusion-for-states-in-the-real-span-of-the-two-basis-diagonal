@@ -24,6 +24,30 @@
           "value": "它精确说明了对由两个基的对角代数生成的自然态类,猜想成立,涵盖原论文 (6.16) 及第 44–45 页的例子且去掉了其额外限制,并解释了为何反例必须落在该类之外。\n\n对 KD 实的 Hermite 矩阵 $X$ 与 $L$,$XL$ 在两个基下的对角元都是实数,故对实张成中的任意 $\\rho$ 有 $\\mathrm{Tr}(\\rho[X,L])=0$。由 SLD 方程得 $\\mathrm{Tr}(\\rho L^2)=i\\,\\mathrm{Tr}(\\rho[X,L])=0$,进而得 $[\\rho,X]=0$。该结果是 c7 的核心工具。"
         }
       },
+      "review": {
+        "boundary_cases": "Includes $\\rho$ diagonal in a single basis ($g=0$ or $f=0$). Singular $\\rho$ is allowed.",
+        "correspondence": {
+          "conclusion": "$\\mathrm{Tr}(\\rho L^2)=0$ and $[\\rho,X]=0$.",
+          "correspondence": "Every pair of orthonormal bases is represented as the columns of unitaries a and b with nonzero overlaps (a*b)_{xk}. The symbol (a*Cb)_{xk}/(a*b)_{xk} equals ⟨a_x,Cb_k⟩/⟨a_x,b_k⟩. The real span of the Hermitian matrices diagonal in A or in B is exactly {a·diag(f)·a* + b·diag(g)·b* : f,g real}. The state is a PSD, trace-one density with no faithfulness assumed, as in the source. The conclusion Tr(ρL²)=0 ∧ ρX=Xρ is exactly 'I_QF=0 and [ρ,X]=0'. The (6.16) states and the single-basis-diagonal cases are special cases (g=0 or f=0).",
+          "definitions": "$A=(a_x)$ and $B=(b_k)$ are orthonormal bases of $\\mathbb C^d$ with all $\\langle a_x,b_k\\rangle\\ne0$. KD symbol, KD-real and SLD are as in c1, for these bases. A Hermitian matrix diagonal in $A$ is $\\sum_xf_x|a_x\\rangle\\langle a_x|$ with $f_x\\in\\mathbb R$; similarly for $B$. The real span of the union of these two real subspaces is their sum.",
+          "hypotheses": "$\\rho=\\sum_xf_x|a_x\\rangle\\langle a_x|+\\sum_kg_k|b_k\\rangle\\langle b_k|$ is a density matrix (positive semidefinite, trace 1). $X$ is Hermitian and KD-real. $L$ is Hermitian, KD-real, and satisfies the SLD equation for $(\\rho,X)$. No faithfulness is assumed.",
+          "reviewer": "site-review-72h7secKs-_MyALehi74ipXSWrPZB7M8InjZqosQCKo",
+          "scope": "Original curated target direct-5104690c59276acb1cee2544 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $A=(a_x)$ and $B=(b_k)$ be orthonormal bases of $\\mathbb C^d$ with all overlaps $\\langle a_x,b_k\\rangle\\ne0$; KD symbol, KD-real and SLD are as in c1. Let $\\rho=\\sum_xf_x|a_x\\rangle\\langle a_x|+\\sum_kg_k|b_k\\rangle\\langle b_k|$ with real $f,g$ be a density matrix (positive semidefinite, trace 1; not necessarily faithful). If $X$ is Hermitian and KD-real, and $L$ is Hermitian, KD-real and satisfies the SLD equation $(L\\rho+\\rho L)/2=i[\\rho,X]$, then $\\mathrm{Tr}(\\rho L^2)=0$ and $[\\rho,X]=0$."
+        },
+        "dependencies": "For KD-real Hermitian $X,L$, the diagonal of $XL$ is real in both bases, so $\\mathrm{Tr}(\\rho[X,L])=0$. Then $\\mathrm{Tr}(\\rho L^2)=i\\mathrm{Tr}(\\rho[X,L])=0$.",
+        "domains": "$d\\in\\mathbb N$, $d\\times d$ complex matrices, and real vectors $f,g\\in\\mathbb R^d$.",
+        "evidence": {
+          "audit_sha256": "8aa732d2efc26e0b628d31a4e32b26f76a66c93cec55ed660e1e336b25aa1801",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c029b6f419a9cea86ed61c02c533e4397552f7ee39a2d32e6c95a665f42b018f"
+        },
+        "nonvacuity": "Take $\\rho=I/d$, $X=0$, $L=0$ for any pair of bases, e.g. the coordinate and Fourier bases.",
+        "preparer": "site-publication-4271b88f7c9d80ff0a94e0d3bd800c6287e63399",
+        "reviewer": "site-review-72h7secKs-_MyALehi74ipXSWrPZB7M8InjZqosQCKo",
+        "source_sha256": "2b7f0d053a346a318d1a229dd64f70b37a2631c5046da2f4e2edce0986a02bf5",
+        "target_digest": "3cb154a66a4e5513eaf34ecbc71e10a925d9b53acef85126364a26505b63eaef"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "4271b88f7c9d80ff0a94e0d3bd800c6287e63399",
         "sha256": "2b7f0d053a346a318d1a229dd64f70b37a2631c5046da2f4e2edce0986a02bf5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3cb154a66a4e5513eaf34ecbc71e10a925d9b53acef85126364a26505b63eaef"
     }
   }

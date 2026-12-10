@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A=(a_x)$ and $B=(b_k)$ be orthonormal bases of $\\mathbb C^d$ with all overlaps $\\langle a_x,b_k\\rangle\\ne0$; KD symbol, KD-real and SLD are as in c1. Let $\\rho=\\sum_xf_x|a_x\\rangle\\langle a_x|+\\sum_kg_k|b_k\\rangle\\langle b_k|$ with real $f,g$ be a density matrix (positive semidefinite, trace 1; not necessarily faithful). If $X$ is Hermitian and KD-real, and $L$ is Hermitian, KD-real and satisfies the SLD equation $(L\\rho+\\rho L)/2=i[\\rho,X]$, then $\\mathrm{Tr}(\\rho L^2)=0$ and $[\\rho,X]=0$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\nopen Complex Matrix\nopen scoped ComplexOrder\n\n/-- Matrices are written in the standard coordinates of `ℂ^d`; an orthonormal basis is\ngiven by the columns of a unitary matrix.  Left KD symbol for bases `A = (a_x)`,\n`B = (b_k)` (columns of `a`, `b`):\n`S_C(x,k) = ⟨a_x, C b_k⟩ / ⟨a_x, b_k⟩` (source §1). -/\nnoncomputable def genSymbol {d : ℕ} (a b C : Matrix (Fin d) (Fin d) ℂ) (x k : Fin d) : ℂ :=\n  (aᴴ * C * b) x k / (aᴴ * b) x k\n\n/-- KD-real: every symbol value is real (source §1). -/\ndef GenKDReal {d : ℕ} (a b C : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ∀ x k, (genSymbol a b C x k).im = 0\n\n/-- SLD equation `(Lρ + ρL)/2 = i[ρ,X]` (source eq. (sld)). -/\ndef GenIsSLD {d : ℕ} (ρ X L : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (1 / 2 : ℂ) • (L * ρ + ρ * L) = I • (ρ * X - X * ρ)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (a b : Matrix (Fin d) (Fin d) ℂ),\n    a ∈ Matrix.unitaryGroup (Fin d) ℂ → b ∈ Matrix.unitaryGroup (Fin d) ℂ →\n    (∀ x k, (aᴴ * b) x k ≠ 0) →\n    ∀ (f g : Fin d → ℝ) (X L : Matrix (Fin d) (Fin d) ℂ),\n      -- ρ lies in the real span of Hermitian matrices diagonal in `A` or in `B`\n      let ρ : Matrix (Fin d) (Fin d) ℂ :=\n        a * Matrix.diagonal (fun x => (f x : ℂ)) * aᴴ +\n          b * Matrix.diagonal (fun k => (g k : ℂ)) * bᴴ\n      ρ.PosSemidef → ρ.trace = 1 →\n      X.IsHermitian → GenKDReal a b X →\n      L.IsHermitian → GenKDReal a b L → GenIsSLD ρ X L →\n      (ρ * L * L).trace = 0 ∧ ρ * X = X * ρ\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-4271b88f7c9d80ff0a94e0d3bd800c6287e63399",
+  "reading": {
+    "en": {
+      "contribution": "For KD-real Hermitian $X$ and $L$ the diagonal of $XL$ is real in both bases, hence $\\mathrm{Tr}(\\rho[X,L])=0$ for every $\\rho$ in the real span. The SLD equation gives $\\mathrm{Tr}(\\rho L^2)=i\\,\\mathrm{Tr}(\\rho[X,L])=0$, and then $[\\rho,X]=0$ follows. The result is the engine for c7.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang (this note). It extends examples of Spriet, Langrenez, Brummelhuis and De Bièvre (Section 6.3, (6.16), pp. 44–45).",
+      "motivation": "It shows exactly where the conjecture holds for the natural class of states built from the two bases' diagonal algebras, including the examples treated in the source paper (6.16) and on pp. 44–45, without their extra restrictions. It also explains why the counterexamples must lie outside this class.",
+      "statement": "Let $A=(a_x)$ and $B=(b_k)$ be orthonormal bases of $\\mathbb C^d$ with all overlaps $\\langle a_x,b_k\\rangle\\ne0$; KD symbol, KD-real and SLD are as in c1. Let $\\rho=\\sum_xf_x|a_x\\rangle\\langle a_x|+\\sum_kg_k|b_k\\rangle\\langle b_k|$ with real $f,g$ be a density matrix (positive semidefinite, trace 1; not necessarily faithful). If $X$ is Hermitian and KD-real, and $L$ is Hermitian, KD-real and satisfies the SLD equation $(L\\rho+\\rho L)/2=i[\\rho,X]$, then $\\mathrm{Tr}(\\rho L^2)=0$ and $[\\rho,X]=0$.",
+      "title": "Exclusion for states in the real span of the two basis-diagonal algebras"
+    },
+    "zh": {
+      "contribution": "对 KD 实的 Hermite 矩阵 $X$ 与 $L$,$XL$ 在两个基下的对角元都是实数,故对实张成中的任意 $\\rho$ 有 $\\mathrm{Tr}(\\rho[X,L])=0$。由 SLD 方程得 $\\mathrm{Tr}(\\rho L^2)=i\\,\\mathrm{Tr}(\\rho[X,L])=0$,进而得 $[\\rho,X]=0$。该结果是 c7 的核心工具。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang(本文)证明。它推广了 Spriet、Langrenez、Brummelhuis 与 De Bièvre 的例子(第 6.3 节,(6.16),第 44–45 页)。",
+      "motivation": "它精确说明了对由两个基的对角代数生成的自然态类,猜想成立,涵盖原论文 (6.16) 及第 44–45 页的例子且去掉了其额外限制,并解释了为何反例必须落在该类之外。",
+      "statement": "设 $A=(a_x)$ 与 $B=(b_k)$ 是 $\\mathbb C^d$ 的标准正交基,所有重叠 $\\langle a_x,b_k\\rangle\\ne0$;KD 符号、KD 实与 SLD 的定义同 c1。设 $\\rho=\\sum_xf_x|a_x\\rangle\\langle a_x|+\\sum_kg_k|b_k\\rangle\\langle b_k|$($f,g$ 为实数)是密度矩阵(半正定、迹为 1,不必忠实)。若 $X$ 是 Hermite 且 KD 实的,$L$ 是 Hermite、KD 实的并满足 SLD 方程 $(L\\rho+\\rho L)/2=i[\\rho,X]$,则 $\\mathrm{Tr}(\\rho L^2)=0$ 且 $[\\rho,X]=0$。",
+      "title": "两个基的对角代数的实张成中的态满足排除性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-181017-45DF-Exclusion-for-states-in-the-real-span-of-the-two-basis-diagonal",
+  "review_scope": {
+    "boundary_cases": "Includes $\\rho$ diagonal in a single basis ($g=0$ or $f=0$). Singular $\\rho$ is allowed.",
+    "correspondence": {
+      "conclusion": "$\\mathrm{Tr}(\\rho L^2)=0$ and $[\\rho,X]=0$.",
+      "correspondence": "Every pair of orthonormal bases is represented as the columns of unitaries a and b with nonzero overlaps (a*b)_{xk}. The symbol (a*Cb)_{xk}/(a*b)_{xk} equals ⟨a_x,Cb_k⟩/⟨a_x,b_k⟩. The real span of the Hermitian matrices diagonal in A or in B is exactly {a·diag(f)·a* + b·diag(g)·b* : f,g real}. The state is a PSD, trace-one density with no faithfulness assumed, as in the source. The conclusion Tr(ρL²)=0 ∧ ρX=Xρ is exactly 'I_QF=0 and [ρ,X]=0'. The (6.16) states and the single-basis-diagonal cases are special cases (g=0 or f=0).",
+      "definitions": "$A=(a_x)$ and $B=(b_k)$ are orthonormal bases of $\\mathbb C^d$ with all $\\langle a_x,b_k\\rangle\\ne0$. KD symbol, KD-real and SLD are as in c1, for these bases. A Hermitian matrix diagonal in $A$ is $\\sum_xf_x|a_x\\rangle\\langle a_x|$ with $f_x\\in\\mathbb R$; similarly for $B$. The real span of the union of these two real subspaces is their sum.",
+      "hypotheses": "$\\rho=\\sum_xf_x|a_x\\rangle\\langle a_x|+\\sum_kg_k|b_k\\rangle\\langle b_k|$ is a density matrix (positive semidefinite, trace 1). $X$ is Hermitian and KD-real. $L$ is Hermitian, KD-real, and satisfies the SLD equation for $(\\rho,X)$. No faithfulness is assumed.",
+      "reviewer": "site-review-72h7secKs-_MyALehi74ipXSWrPZB7M8InjZqosQCKo",
+      "scope": "Original curated target direct-5104690c59276acb1cee2544 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $A=(a_x)$ and $B=(b_k)$ be orthonormal bases of $\\mathbb C^d$ with all overlaps $\\langle a_x,b_k\\rangle\\ne0$; KD symbol, KD-real and SLD are as in c1. Let $\\rho=\\sum_xf_x|a_x\\rangle\\langle a_x|+\\sum_kg_k|b_k\\rangle\\langle b_k|$ with real $f,g$ be a density matrix (positive semidefinite, trace 1; not necessarily faithful). If $X$ is Hermitian and KD-real, and $L$ is Hermitian, KD-real and satisfies the SLD equation $(L\\rho+\\rho L)/2=i[\\rho,X]$, then $\\mathrm{Tr}(\\rho L^2)=0$ and $[\\rho,X]=0$."
+    },
+    "dependencies": "For KD-real Hermitian $X,L$, the diagonal of $XL$ is real in both bases, so $\\mathrm{Tr}(\\rho[X,L])=0$. Then $\\mathrm{Tr}(\\rho L^2)=i\\mathrm{Tr}(\\rho[X,L])=0$.",
+    "domains": "$d\\in\\mathbb N$, $d\\times d$ complex matrices, and real vectors $f,g\\in\\mathbb R^d$.",
+    "nonvacuity": "Take $\\rho=I/d$, $X=0$, $L=0$ for any pair of bases, e.g. the coordinate and Fourier bases.",
+    "preparer": "site-publication-4271b88f7c9d80ff0a94e0d3bd800c6287e63399",
+    "reviewer": "site-review-72h7secKs-_MyALehi74ipXSWrPZB7M8InjZqosQCKo",
+    "source_sha256": "2b7f0d053a346a318d1a229dd64f70b37a2631c5046da2f4e2edce0986a02bf5",
+    "target_digest": "3cb154a66a4e5513eaf34ecbc71e10a925d9b53acef85126364a26505b63eaef"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 258–261",
+    "path": "README.md",
+    "prior_credit": "Proved by Haobo Ma and Wenlin Zhang (this note). It extends examples of Spriet, Langrenez, Brummelhuis and De Bièvre (Section 6.3, (6.16), pp. 44–45).",
+    "revision": "4271b88f7c9d80ff0a94e0d3bd800c6287e63399",
+    "sha256": "2b7f0d053a346a318d1a229dd64f70b37a2631c5046da2f4e2edce0986a02bf5"
+  },
+  "source_digest": "2b7f0d053a346a318d1a229dd64f70b37a2631c5046da2f4e2edce0986a02bf5",
+  "sources": {
+    "README.md": {
+      "sha256": "2b7f0d053a346a318d1a229dd64f70b37a2631c5046da2f4e2edce0986a02bf5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Complex Matrix\nopen scoped ComplexOrder\n\n/-- Matrices are written in the standard coordinates of `ℂ^d`; an orthonormal basis is\ngiven by the columns of a unitary matrix.  Left KD symbol for bases `A = (a_x)`,\n`B = (b_k)` (columns of `a`, `b`):\n`S_C(x,k) = ⟨a_x, C b_k⟩ / ⟨a_x, b_k⟩` (source §1). -/\nnoncomputable def genSymbol {d : ℕ} (a b C : Matrix (Fin d) (Fin d) ℂ) (x k : Fin d) : ℂ :=\n  (aᴴ * C * b) x k / (aᴴ * b) x k\n\n/-- KD-real: every symbol value is real (source §1). -/\ndef GenKDReal {d : ℕ} (a b C : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ∀ x k, (genSymbol a b C x k).im = 0\n\n/-- SLD equation `(Lρ + ρL)/2 = i[ρ,X]` (source eq. (sld)). -/\ndef GenIsSLD {d : ℕ} (ρ X L : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (1 / 2 : ℂ) • (L * ρ + ρ * L) = I • (ρ * X - X * ρ)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (a b : Matrix (Fin d) (Fin d) ℂ),\n    a ∈ Matrix.unitaryGroup (Fin d) ℂ → b ∈ Matrix.unitaryGroup (Fin d) ℂ →\n    (∀ x k, (aᴴ * b) x k ≠ 0) →\n    ∀ (f g : Fin d → ℝ) (X L : Matrix (Fin d) (Fin d) ℂ),\n      -- ρ lies in the real span of Hermitian matrices diagonal in `A` or in `B`\n      let ρ : Matrix (Fin d) (Fin d) ℂ :=\n        a * Matrix.diagonal (fun x => (f x : ℂ)) * aᴴ +\n          b * Matrix.diagonal (fun k => (g k : ℂ)) * bᴴ\n      ρ.PosSemidef → ρ.trace = 1 →\n      X.IsHermitian → GenKDReal a b X →\n      L.IsHermitian → GenKDReal a b L → GenIsSLD ρ X L →\n      (ρ * L * L).trace = 0 ∧ ρ * X = X * ρ\n",
+    "state": "preparing",
+    "target_digest": "3cb154a66a4e5513eaf34ecbc71e10a925d9b53acef85126364a26505b63eaef"
+  },
+  "target_id": "proposition"
+}
